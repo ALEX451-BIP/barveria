@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberShop Elite - Reservas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de diseño barbershop */
+        :root {
+            --primary-black: #1a1a1a;
+            --secondary-black: #2d2d2d;
+            --gold: #d4af37;
+            --light-gold: #f4e4a6;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #8a8a8a;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+        }
+        
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--primary-black);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background-color: var(--primary-black);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 1.5rem;
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav a i {
+            margin-right: 5px;
+        }
+        
+        nav a:hover {
+            color: var(--gold);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--light-gold);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--primary-black);
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--light-gold);
+            transform: translateY(-3px);
+        }
+        
+        /* Sección de Servicios */
+        .services {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-black);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: var(--dark-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--gold);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p {
+            color: var(--dark-gray);
+        }
+        
+        /* Modal de Reserva */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-black);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+        
+        .btn-block {
+            width: 100%;
+            display: block;
+        }
+        
+        /* Panel de Administración */
+        .admin-panel {
+            display: none;
+            padding: 3rem 0;
+            background-color: var(--light-gray);
+            min-height: 80vh;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-title {
+            font-size: 2rem;
+            color: var(--primary-black);
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-black);
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-black);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        
+        .appointments-list {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .appointments-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+            padding: 1rem;
+            background-color: var(--primary-black);
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        .appointment-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        
+        .appointment-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: var(--warning);
+            color: var(--primary-black);
+        }
+        
+        .status-confirmed {
+            background-color: var(--success);
+            color: var(--white);
+        }
+        
+        .status-completed {
+            background-color: var(--dark-gray);
+            color: var(--white);
+        }
+        
+        .status-cancelled {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+        
+        /* Login */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-content {
+            background-color: var(--white);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Alertas */
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-black);
+            color: var(--white);
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-black);
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--gold);
+            color: var(--primary-black);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--secondary-black);
+            color: var(--dark-gray);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            nav li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .appointments-header, .appointment-item {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.5rem;
+            }
+            
+            .appointment-actions {
+                grid-column: span 2;
+            }
+        }
+        
+        /* Notificación de nuevo turno */
+        .new-appointment-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1100;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cut"></i>
+                    <h1>Barber<span>Shop</span> Elite</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#services"><i class="fas fa-concierge-bell"></i> Servicios</a></li>
+                        <li><a href="#" id="adminLoginBtn"><i class="fas fa-user-shield"></i> Admin</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Estilo y Precisión en Cada Corte</h2>
+                <p>En BarberShop Elite combinamos tradición barbera con las últimas tendencias. Reserva tu turno y experimenta el mejor servicio de peluquería.</p>
+                <a href="#" class="btn" id="reserveBtn">Reservar Turno</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+                <p>Ofrecemos una amplia gama de servicios para cuidar tu imagen y realzar tu estilo personal.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Corte de Cabello</h3>
+                    <p>Corte profesional con las últimas tendencias y técnicas de barbería.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Tintura</h3>
+                    <p>Coloración profesional con productos de alta calidad y duración.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-air-freshener"></i>
+                    </div>
+                    <h3>Tratamientos</h3>
+                    <p>Tratamientos capilares para revitalizar y fortalecer tu cabello.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Arreglo de Barba</h3>
+                    <p>Perfilado, recorte y cuidado completo de barba y bigote.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Reserva -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeReservationModal">&times;</span>
+            <h2 class="modal-title">Reservar Turno</h2>
+            
+            <div class="alert alert-success" id="successAlert">
+                ¡Tu turno fue reservado con éxito! Te esperamos.
+            </div>
+            
+            <div class="alert alert-error" id="errorAlert">
+                Ha ocurrido un error. Por favor, intenta nuevamente.
+            </div>
+            
+            <form id="reservationForm">
+                <div class="form-group">
+                    <label for="clientName">Nombre Completo</label>
+                    <input type="text" id="clientName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Teléfono</label>
+                    <input type="tel" id="clientPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceType">Servicio</label>
+                    <select id="serviceType" class="form-control" required>
+                        <option value="">Selecciona un servicio</option>
+                        <option value="Corte de Cabello">Corte de Cabello</option>
+                        <option value="Tintura">Tintura</option>
+                        <option value="Tratamiento Capilar">Tratamiento Capilar</option>
+                        <option value="Arreglo de Barba">Arreglo de Barba</option>
+                        <option value="Corte y Barba">Corte y Barba</option>
+                        <option value="Servicio Completo">Servicio Completo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate">Fecha</label>
+                    <input type="date" id="appointmentDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentTime">Hora</label>
+                    <select id="appointmentTime" class="form-control" required>
+                        <option value="">Selecciona una hora</option>
+                        <!-- Las opciones de hora se llenarán dinámicamente -->
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-block">Confirmar Reserva</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Panel de Administración -->
+    <section class="admin-panel" id="adminPanel">
+        <div class="container">
+            <div class="admin-header">
+                <h2 class="admin-title">Panel de Administración</h2>
+                <div class="admin-actions">
+                    <button class="btn btn-secondary" id="refreshAppointments">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </button>
+                    <button class="btn btn-danger" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+            
+            <div class="appointments-list">
+                <div class="appointments-header">
+                    <div>Cliente</div>
+                    <div>Teléfono</div>
+                    <div>Servicio</div>
+                    <div>Fecha</div>
+                    <div>Hora</div>
+                    <div>Acciones</div>
+                </div>
+                <div id="appointmentsContainer">
+                    <!-- Los turnos se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Login -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-content">
+            <span class="close-modal" id="closeLoginModal">&times;</span>
+            <h2 class="modal-title">Acceso Administrador</h2>
+            
+            <div class="alert alert-error" id="loginErrorAlert">
+                Contraseña incorrecta. Intenta nuevamente.
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminPassword">Contraseña</label>
+                    <input type="password" id="adminPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-block">Ingresar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificación de nuevo turno -->
+    <div class="new-appointment-notification" id="newAppointmentNotification">
+        <i class="fas fa-bell"></i> ¡Nuevo turno reservado!
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BarberShop Elite</h3>
+                    <p>Tu peluquería de confianza con años de experiencia en cortes clásicos y modernos.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Horarios</h3>
+                    <ul>
+                        <li>Lunes a Viernes: 9:00 - 20:00</li>
+                        <li>Sábados: 9:00 - 18:00</li>
+                        <li>Domingos: Cerrado</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Principal 123</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@barbershopelite.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 BarberShop Elite. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos y estado de la aplicación
+        const appState = {
+            appointments: JSON.parse(localStorage.getItem('appointments')) || [],
+            adminPassword: 'admin123', // Contraseña simple para el administrador
+            isAdminLoggedIn: false,
+            businessHours: {
+                start: 9, // 9:00 AM
+                end: 20   // 8:00 PM
+            },
+            appointmentDuration: 60 // Duración de cada turno en minutos
+        };
+
+        // Elementos DOM
+        const elements = {
+            reservationModal: document.getElementById('reservationModal'),
+            reservationForm: document.getElementById('reservationForm'),
+            adminPanel: document.getElementById('adminPanel'),
+            loginModal: document.getElementById('loginModal'),
+            loginForm: document.getElementById('loginForm'),
+            appointmentsContainer: document.getElementById('appointmentsContainer'),
+            appointmentDate: document.getElementById('appointmentDate'),
+            appointmentTime: document.getElementById('appointmentTime'),
+            newAppointmentNotification: document.getElementById('newAppointmentNotification'),
+            successAlert: document.getElementById('successAlert'),
+            errorAlert: document.getElementById('errorAlert'),
+            loginErrorAlert: document.getElementById('loginErrorAlert')
+        };
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            generateTimeSlots();
+            
+            // Establecer fecha mínima como hoy
+            const today = new Date().toISOString().split('T')[0];
+            elements.appointmentDate.min = today;
+        });
+
+        // Inicializar la aplicación
+        function initializeApp() {
+            // Cargar turnos existentes
+            renderAppointments();
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Botón de reserva
+            document.getElementById('reserveBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                openReservationModal();
+            });
+
+            // Cerrar modal de reserva
+            document.getElementById('closeReservationModal').addEventListener('click', function() {
+                closeReservationModal();
+            });
+
+            // Envío del formulario de reserva
+            elements.reservationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitReservation();
+            });
+
+            // Cambio de fecha para actualizar horarios disponibles
+            elements.appointmentDate.addEventListener('change', function() {
+                generateTimeSlots();
+            });
+
+            // Botón de login admin
+            document.getElementById('adminLoginBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                openLoginModal();
+            });
+
+            // Cerrar modal de login
+            document.getElementById('closeLoginModal').addEventListener('click', function() {
+                closeLoginModal();
+            });
+
+            // Envío del formulario de login
+            elements.loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitLogin();
+            });
+
+            // Botón de logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                logoutAdmin();
+            });
+
+            // Botón de actualizar turnos
+            document.getElementById('refreshAppointments').addEventListener('click', function() {
+                renderAppointments();
+            });
+
+            // Cerrar modales al hacer clic fuera
+            window.addEventListener('click', function(e) {
+                if (e.target === elements.reservationModal) {
+                    closeReservationModal();
+                }
+                if (e.target === elements.loginModal) {
+                    closeLoginModal();
+                }
+            });
+        }
+
+        // Abrir modal de reserva
+        function openReservationModal() {
+            elements.reservationModal.style.display = 'flex';
+            elements.successAlert.style.display = 'none';
+            elements.errorAlert.style.display = 'none';
+        }
+
+        // Cerrar modal de reserva
+        function closeReservationModal() {
+            elements.reservationModal.style.display = 'none';
+            elements.reservationForm.reset();
+        }
+
+        // Abrir modal de login
+        function openLoginModal() {
+            elements.loginModal.style.display = 'flex';
+            elements.loginErrorAlert.style.display = 'none';
+        }
+
+        // Cerrar modal de login
+        function closeLoginModal() {
+            elements.loginModal.style.display = 'none';
+            elements.loginForm.reset();
+        }
+
+        // Generar opciones de horario disponibles
+        function generateTimeSlots() {
+            const selectedDate = elements.appointmentDate.value;
+            if (!selectedDate) return;
+
+            // Obtener turnos existentes para la fecha seleccionada
+            const existingAppointments = appState.appointments.filter(apt => 
+                apt.date === selectedDate && apt.status !== 'cancelled'
+            );
+
+            // Limpiar opciones actuales
+            elements.appointmentTime.innerHTML = '<option value="">Selecciona una hora</option>';
+
+            // Generar horarios disponibles
+            for (let hour = appState.businessHours.start; hour < appState.businessHours.end; hour++) {
+                for (let minute = 0; minute < 60; minute += appState.appointmentDuration) {
+                    const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                    
+                    // Verificar si el horario está disponible
+                    const isAvailable = !existingAppointments.some(apt => apt.time === timeString);
+                    
+                    if (isAvailable) {
+                        const option = document.createElement('option');
+                        option.value = timeString;
+                        option.textContent = timeString;
+                        elements.appointmentTime.appendChild(option);
+                    }
+                }
+            }
+
+            // Si no hay horarios disponibles, mostrar mensaje
+            if (elements.appointmentTime.options.length === 1) {
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'No hay horarios disponibles para esta fecha';
+                option.disabled = true;
+                elements.appointmentTime.appendChild(option);
+            }
+        }
+
+        // Enviar reserva
+        function submitReservation() {
+            const formData = {
+                id: generateId(),
+                name: document.getElementById('clientName').value,
+                phone: document.getElementById('clientPhone').value,
+                service: document.getElementById('serviceType').value,
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('appointmentTime').value,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+
+            // Validar que el horario no esté ocupado
+            const isTimeSlotAvailable = !appState.appointments.some(apt => 
+                apt.date === formData.date && 
+                apt.time === formData.time && 
+                apt.status !== 'cancelled'
+            );
+
+            if (!isTimeSlotAvailable) {
+                showErrorAlert('Este horario ya está reservado. Por favor, selecciona otro.');
+                return;
+            }
+
+            // Guardar la reserva
+            appState.appointments.push(formData);
+            saveAppointments();
+            
+            // Mostrar confirmación
+            showSuccessAlert();
+            
+            // Notificar al administrador si está logueado
+            if (appState.isAdminLoggedIn) {
+                showNewAppointmentNotification();
+            }
+            
+            // Cerrar el modal después de un tiempo
+            setTimeout(() => {
+                closeReservationModal();
+            }, 3000);
+        }
+
+        // Mostrar alerta de éxito
+        function showSuccessAlert() {
+            elements.successAlert.style.display = 'block';
+            elements.errorAlert.style.display = 'none';
+        }
+
+        // Mostrar alerta de error
+        function showErrorAlert(message) {
+            elements.errorAlert.textContent = message;
+            elements.errorAlert.style.display = 'block';
+            elements.successAlert.style.display = 'none';
+        }
+
+        // Enviar formulario de login
+        function submitLogin() {
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === appState.adminPassword) {
+                appState.isAdminLoggedIn = true;
+                elements.adminPanel.style.display = 'block';
+                closeLoginModal();
+                renderAppointments();
+            } else {
+                elements.loginErrorAlert.style.display = 'block';
+            }
+        }
+
+        // Cerrar sesión de administrador
+        function logoutAdmin() {
+            appState.isAdminLoggedIn = false;
+            elements.adminPanel.style.display = 'none';
+        }
+
+        // Renderizar lista de turnos
+        function renderAppointments() {
+            if (!appState.isAdminLoggedIn) return;
+            
+            const container = elements.appointmentsContainer;
+            container.innerHTML = '';
+            
+            // Ordenar turnos por fecha y hora (más recientes primero)
+            const sortedAppointments = [...appState.appointments].sort((a, b) => {
+                const dateA = new Date(`${a.date}T${a.time}`);
+                const dateB = new Date(`${b.date}T${b.time}`);
+                return dateB - dateA;
+            });
+            
+            if (sortedAppointments.length === 0) {
+                container.innerHTML = '<div class="appointment-item" style="grid-template-columns: 1fr; text-align: center; padding: 2rem;">No hay turnos reservados</div>';
+                return;
+            }
+            
+            sortedAppointments.forEach(appointment => {
+                const appointmentElement = document.createElement('div');
+                appointmentElement.className = 'appointment-item';
+                appointmentElement.innerHTML = `
+                    <div>${appointment.name}</div>
+                    <div>${appointment.phone}</div>
+                    <div>${appointment.service}</div>
+                    <div>${formatDate(appointment.date)}</div>
+                    <div>${appointment.time}</div>
+                    <div class="action-buttons">
+                        <span class="status-badge status-${appointment.status}">${getStatusText(appointment.status)}</span>
+                        ${appointment.status === 'pending' ? `
+                            <button class="btn btn-small btn-success complete-btn" data-id="${appointment.id}">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="btn btn-small btn-danger cancel-btn" data-id="${appointment.id}">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        ` : ''}
+                        <button class="btn btn-small btn-secondary edit-btn" data-id="${appointment.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-small btn-danger delete-btn" data-id="${appointment.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(appointmentElement);
+            });
+            
+            // Agregar event listeners a los botones
+            document.querySelectorAll('.complete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    updateAppointmentStatus(this.getAttribute('data-id'), 'completed');
+                });
+            });
+            
+            document.querySelectorAll('.cancel-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    updateAppointmentStatus(this.getAttribute('data-id'), 'cancelled');
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    deleteAppointment(this.getAttribute('data-id'));
+                });
+            });
+            
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    editAppointment(this.getAttribute('data-id'));
+                });
+            });
+        }
+
+        // Actualizar estado de un turno
+        function updateAppointmentStatus(id, status) {
+            const appointmentIndex = appState.appointments.findIndex(apt => apt.id === id);
+            if (appointmentIndex !== -1) {
+                appState.appointments[appointmentIndex].status = status;
+                saveAppointments();
+                renderAppointments();
+            }
+        }
+
+        // Eliminar un turno
+        function deleteAppointment(id) {
+            if (confirm('¿Estás seguro de que deseas eliminar este turno?')) {
+                appState.appointments = appState.appointments.filter(apt => apt.id !== id);
+                saveAppointments();
+                renderAppointments();
+            }
+        }
+
+        // Editar un turno (función simplificada para este ejemplo)
+        function editAppointment(id) {
+            const appointment = appState.appointments.find(apt => apt.id === id);
+            if (appointment) {
+                // En una implementación completa, abriríamos un modal de edición
+                // Por ahora, simplemente mostraremos un prompt para cambiar la hora
+                const newTime = prompt('Ingresa la nueva hora para el turno (formato HH:MM):', appointment.time);
+                if (newTime && isValidTime(newTime)) {
+                    // Verificar que el nuevo horario no esté ocupado
+                    const isTimeSlotAvailable = !appState.appointments.some(apt => 
+                        apt.id !== id &&
+                        apt.date === appointment.date && 
+                        apt.time === newTime && 
+                        apt.status !== 'cancelled'
+                    );
+                    
+                    if (isTimeSlotAvailable) {
+                        appointment.time = newTime;
+                        saveAppointments();
+                        renderAppointments();
+                        alert('Turno actualizado correctamente.');
+                    } else {
+                        alert('Este horario ya está reservado. Por favor, selecciona otro.');
+                    }
+                } else if (newTime) {
+                    alert('Formato de hora inválido. Usa el formato HH:MM (ej: 14:30).');
+                }
+            }
+        }
+
+        // Validar formato de hora
+        function isValidTime(time) {
+            const timeRegex = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
+            return timeRegex.test(time);
+        }
+
+        // Mostrar notificación de nuevo turno
+        function showNewAppointmentNotification() {
+            elements.newAppointmentNotification.style.display = 'block';
+            
+            // Reproducir sonido de notificación (simulado)
+            try {
+                const audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+                audio.play().catch(e => console.log('No se pudo reproducir el sonido: ', e));
+            } catch (e) {
+                console.log('Error al reproducir sonido: ', e);
+            }
+            
+            // Ocultar notificación después de 5 segundos
+            setTimeout(() => {
+                elements.newAppointmentNotification.style.display = 'none';
+            }, 5000);
+        }
+
+        // Guardar turnos en localStorage
+        function saveAppointments() {
+            localStorage.setItem('appointments', JSON.stringify(appState.appointments));
+        }
+
+        // Generar ID único
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        // Formatear fecha para mostrar
+        function formatDate(dateString) {
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('es-ES', options);
+        }
+
+        // Obtener texto del estado
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': 'Pendiente',
+                'confirmed': 'Confirmado',
+                'completed': 'Completado',
+                'cancelled': 'Cancelado'
+            };
+            return statusMap[status] || status;
+        }
+    </script>
+</body>
+</html>
